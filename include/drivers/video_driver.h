@@ -8,14 +8,14 @@
 #define MOBX_BUFFER_MAX_SIZE 256
 
 typedef struct {
-    u32 width;
-    u32 height;
-    u32 pitch;
-    u32 depth;
-    u32 buffer_size;
-    u32 bus_address;
-    u8* virtual_address; 
-}  video_info_t;
+	u32 width;
+	u32 height;
+	u32 pitch;
+	u32 depth;
+	u32 buffer_size;
+	u32 bus_address;
+	u8 *virtual_address;
+} video_info_t;
 
 void video_init(void);
 

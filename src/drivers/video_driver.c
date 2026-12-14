@@ -12,7 +12,6 @@
 #include <stddef.h>
 #include "common.h"
 
-
 video_info_t video_info = {0};
 
 bool video_inited = false;
@@ -21,120 +20,114 @@ u32 scrn_h = 0;
 
 #define BUS_TO_PHYSS(addr) ((addr) & ~0xC0000000)
 
-
 volatile u32 mbox_buffer[MOBX_BUFFER_MAX_SIZE] __attribute__((aligned(16)));
 
-static void get_display_res(u32* width, u32* height){
-    mbx_tag_t tag = {
-        .tag = RPI_FIRMWARE_FRAMEBUFFER_GET_PHYSICAL_WIDTH_HEIGHT,
-        .size = 8,
-        .req_code = 0,
-        .data = {0, 0}
-    };
+static void get_display_res(u32 *width, u32 *height)
+{
+	mbx_tag_t tag = {
+		.tag = RPI_FIRMWARE_FRAMEBUFFER_GET_PHYSICAL_WIDTH_HEIGHT,
+		.size = 8,
+		.req_code = 0,
+		.data = {0, 0}};
 
-    //sending mailbox to get properties of the display connneceted
-    if (mbx_multi_request(&tag, 1) == 0 && (tag.req_code & 0x80000000)) {
-        *width = tag.data[0];
-        *height = tag.data[1];
-    } else {
-        *width = 1024;
-        *height = 768;
-    }
+	//sending mailbox to get properties of the display connneceted
+	if (mbx_multi_request(&tag, 1) == 0 && (tag.req_code & 0x80000000)) {
+		*width = tag.data[0];
+		*height = tag.data[1];
+	} else {
+		*width = 1024;
+		*height = 768;
+	}
 }
 
-void video_init(void) {
+void video_init(void)
+{
 
-    if (video_inited){
-        uart_printf(ANSI_YELLOW"[VIDEO_DRIVER]: Video drivers are already initialized.\n"ANSI_RESET);
-        terminal_puts("\n");
-        printf(TXT_YELLOW"[VIDEO_DRIVER]: Video drivers are already initialized!");
-        return;
+	if (video_inited) {
+		uart_printf(ANSI_YELLOW "[VIDEO_DRIVER]: Video drivers are already initialized.\n" ANSI_RESET);
+		terminal_puts("\n");
+		printf(TXT_YELLOW "[VIDEO_DRIVER]: Video drivers are already initialized!");
+		return;
+	}
+	video_inited = true;
+	get_display_res(&scrn_w, &scrn_h);
+	video_info.width = scrn_w;
+	video_info.height = scrn_h;
+	video_info.depth = 32; //32bpp (BGRA)
 
-    }
-            video_inited = true;
-            get_display_res(&scrn_w, &scrn_h);
-            video_info.width = scrn_w;
-            video_info.height = scrn_h;
-            video_info.depth = 32;  //32bpp (BGRA)
+	uart_printf("[VIDEO_DRIVER]: Attempting to send framebuffer request to GPU... w=%d h=%d\n" ANSI_RESET, scrn_w, scrn_h);
 
-            uart_printf("[VIDEO_DRIVER]: Attempting to send framebuffer request to GPU... w=%d h=%d\n" ANSI_RESET, scrn_w, scrn_h);
+	mbx_tag_t tags[4] __attribute__((aligned(16)));
 
-            mbx_tag_t tags[4] __attribute__((aligned(16)));
+	tags[0].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_PHYSICAL_WIDTH_HEIGHT;
+	tags[0].size = 8;
+	tags[0].req_code = 0;
+	tags[0].data[0] = scrn_w;
+	tags[0].data[1] = scrn_h;
 
-            tags[0].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_PHYSICAL_WIDTH_HEIGHT;
-            tags[0].size = 8;
-            tags[0].req_code = 0;
-            tags[0].data[0] = scrn_w;
-            tags[0].data[1] = scrn_h;
+	tags[1].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_VIRTUAL_WIDTH_HEIGHT;
+	tags[1].size = 8;
+	tags[1].req_code = 0;
+	tags[1].data[0] = scrn_w;
+	tags[1].data[1] = scrn_h;
 
-            tags[1].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_VIRTUAL_WIDTH_HEIGHT;
-            tags[1].size = 8;
-            tags[1].req_code = 0;
-            tags[1].data[0] = scrn_w;
-            tags[1].data[1] = scrn_h;
+	tags[2].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_DEPTH;
+	tags[2].size = 4;
+	tags[2].req_code = 0;
+	tags[2].data[0] = video_info.depth;
 
-            tags[2].tag = RPI_FIRMWARE_FRAMEBUFFER_SET_DEPTH;
-            tags[2].size = 4;
-            tags[2].req_code = 0;
-            tags[2].data[0] = video_info.depth;
+	tags[3].tag = RPI_FIRMWARE_FRAMEBUFFER_ALLOCATE;
+	tags[3].size = 8;
+	tags[3].req_code = 0;
+	tags[3].data[0] = 16; //aligning to 16 bytes
+	tags[3].data[1] = 0; //intial address 0
 
-            tags[3].tag = RPI_FIRMWARE_FRAMEBUFFER_ALLOCATE;
-            tags[3].size = 8;
-            tags[3].req_code = 0;
-            tags[3].data[0] = 16;   //aligning to 16 bytes
-            tags[3].data[1] = 0;    //intial address 0
+	int rc = mbx_multi_request(tags, 4);
 
-            
-            int rc = mbx_multi_request(tags, 4);
+	if (rc == 0 && (tags[3].req_code & 0x80000000) && tags[3].data[0] != 0) {
+		video_info.bus_address = tags[3].data[0];
+		video_info.buffer_size = tags[3].data[1];
+		video_info.virtual_address = (u8 *)(uintptr_t)BUS_TO_PHYSS(video_info.bus_address);
+		uart_printf("[VIDEO_DRIVER]: Framebuffer OK. Bus: %x Size: %x Virt: %x\n", video_info.bus_address, video_info.buffer_size, video_info.virtual_address);
+	} else {
+		uart_printf(ANSI_RED "[VIDEO_DRIVER]: Framebuffer failed by the GPU (alloc)\n" ANSI_RESET);
 
-            if(rc == 0 && (tags[3].req_code & 0x80000000) && tags[3].data[0] != 0) {
-                video_info.bus_address = tags[3].data[0];
-                video_info.buffer_size = tags[3].data[1];
-                video_info.virtual_address = (u8*)(uintptr_t)BUS_TO_PHYSS(video_info.bus_address);
-                uart_printf("[VIDEO_DRIVER]: Framebuffer OK. Bus: %x Size: %x Virt: %x\n", video_info.bus_address, video_info.buffer_size, video_info.virtual_address);
-            } else {
-                uart_printf(ANSI_RED"[VIDEO_DRIVER]: Framebuffer failed by the GPU (alloc)\n" ANSI_RESET);
+		video_info.virtual_address = NULL;
+		return;
+	}
 
-                video_info.virtual_address = NULL;
-                return;
-            }
-            
+	mbx_tag_t pitch_tag __attribute__((aligned(16))) = {
+		.tag = RPI_FIRMWARE_FRAMEBUFFER_GET_PITCH,
+		.size = 4,
+		.req_code = 0,
+		.data = {0}};
 
-            mbx_tag_t pitch_tag __attribute__((aligned(16))) = {
-                .tag = RPI_FIRMWARE_FRAMEBUFFER_GET_PITCH,
-                .size = 4,
-                .req_code = 0,
-                .data = {0}
-            };
-
-            if (mbx_multi_request(&pitch_tag, 1) == 0 && pitch_tag.req_code & 0x80000000) {
-                video_info.pitch = pitch_tag.data[0];
-                uart_printf("[VIDEO_DRIVER]: Found the pitch.\n"ANSI_RESET);
-            } else{
-                video_info.pitch = scrn_w * (video_info.depth/8);
-                uart_printf(ANSI_YELLOW"[VIDEO_DRIVER]: Failed to get the pitch; using the default one.\n"ANSI_RESET);
-            }
-        }
-    
+	if (mbx_multi_request(&pitch_tag, 1) == 0 && pitch_tag.req_code & 0x80000000) {
+		video_info.pitch = pitch_tag.data[0];
+		uart_printf("[VIDEO_DRIVER]: Found the pitch.\n" ANSI_RESET);
+	} else {
+		video_info.pitch = scrn_w * (video_info.depth / 8);
+		uart_printf(ANSI_YELLOW "[VIDEO_DRIVER]: Failed to get the pitch; using the default one.\n" ANSI_RESET);
+	}
+}
 
 //pixer drawer
-    void video_draw_px(u32 x, u32 y, u32 color){
-            if (x >= video_info.width || y >= video_info.height) {
-                return;
-            }
+void video_draw_px(u32 x, u32 y, u32 color)
+{
+	if (x >= video_info.width || y >= video_info.height) {
+		return;
+	}
 
-            u32 offset = y * video_info.pitch + x * (video_info.depth / 8);
-            *(volatile u32*)(video_info.virtual_address + offset) = color;
-        }
+	u32 offset = y * video_info.pitch + x * (video_info.depth / 8);
+	*(volatile u32 *)(video_info.virtual_address + offset) = color;
+}
 
-        //this thing fills the entire screen with a specific color
-        void video_fill_screen(u32 color){
-            for (u32 y = 0; y < video_info.height; y++){
-                for(u32 x = 0; x < video_info.width; x++){
-                    video_draw_px(x, y, color);
-                }
-            }
-        }
-
-    
-    
+//this thing fills the entire screen with a specific color
+void video_fill_screen(u32 color)
+{
+	for (u32 y = 0; y < video_info.height; y++) {
+		for (u32 x = 0; x < video_info.width; x++) {
+			video_draw_px(x, y, color);
+		}
+	}
+}

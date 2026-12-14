@@ -42,5 +42,6 @@
         "stdarg.h": "c",
         "text_rend.h": "c",
         "terminal.h": "c"
-    }
+    },
+    "makefile.configureOnOpen": false
 }

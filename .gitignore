@@ -1,0 +1,7 @@
+/Builds
+/.vscode
+.clangd
+.clang-format
+compile_commdnads.json
+.VideoDriver.txt
+

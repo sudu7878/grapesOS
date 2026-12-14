@@ -1,0 +1,290 @@
+[
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/boot.o",
+      "src/aarch/boot.S"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/aarch/boot.S",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/boot.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/cacheF.o",
+      "src/kernel/cacheF.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/kernel/cacheF.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/cacheF.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/mem_mang.o",
+      "src/aarch/mem_mang.S"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/aarch/mem_mang.S",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/mem_mang.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/video_driver.o",
+      "src/drivers/video_driver.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/drivers/video_driver.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/video_driver.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/utils.o",
+      "src/aarch/utils.S"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/aarch/utils.S",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/utils.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/entry.o",
+      "src/aarch/entry.S"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/aarch/entry.S",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/entry.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/bgudakrnl.o",
+      "src/kernel/bgudakrnl.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/kernel/bgudakrnl.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/bgudakrnl.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/gpio.o",
+      "src/drivers/gpio.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/drivers/gpio.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/gpio.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/uart.o",
+      "src/drivers/uart.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/drivers/uart.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/uart.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/memcpy.o",
+      "src/lib/memcpy.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/lib/memcpy.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/memcpy.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/terminal.o",
+      "src/kernel/terminal.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/kernel/terminal.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/terminal.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/text_rend.o",
+      "src/display/text_rend.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/display/text_rend.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/text_rend.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/irq.o",
+      "src/kernel/irq.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/kernel/irq.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/irq.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/irq_S.o",
+      "src/aarch/irq.S"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/aarch/irq.S",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/irq_S.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/printf.o",
+      "src/lib/printf.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/lib/printf.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/printf.o"
+  },
+  {
+    "arguments": [
+      "/home/sudu/opt/arm-toolchain/arm-gnu-toolchain-15.3.rel2-x86_64-aarch64-none-elf/bin/aarch64-none-elf-gcc",
+      "-c",
+      "-mcpu=cortex-a72",
+      "-march=armv8-a",
+      "-O2",
+      "-Wall",
+      "-ffreestanding",
+      "-Iinclude",
+      "-o",
+      "Builds/TestBuilds/mailbox.o",
+      "src/drivers/mailbox.c"
+    ],
+    "directory": "/home/sudu/grapesOS",
+    "file": "/home/sudu/grapesOS/src/drivers/mailbox.c",
+    "output": "/home/sudu/grapesOS/Builds/TestBuilds/mailbox.o"
+  }
+]
